@@ -27,7 +27,7 @@ const BASE: &[&str] = &[
     "hyprland", "hyprpaper", "hypridle", "hyprlock", "hyprpicker", "hyprpolkitagent",
     "xdg-desktop-portal-hyprland", "xdg-desktop-portal-gtk", "qt5-wayland", "qt6-wayland", "qt6ct",
     "waybar", "rofi", "mako", "libnotify", "hyprshot", "grim", "slurp", "wl-clipboard", "cliphist",
-    "jq", "pipewire", "pipewire-pulse", "pipewire-alsa", "wireplumber", "pavucontrol", "playerctl",
+    "jq", "pipewire", "pipewire-pulse", "pipewire-alsa", "wireplumber", "rtkit", "pavucontrol", "playerctl",
     "brightnessctl", "ttf-jetbrains-mono-nerd", "noto-fonts", "noto-fonts-emoji",
     "papirus-icon-theme", "adw-gtk-theme", "nwg-look", "xdg-user-dirs", "unzip", "mesa",
 ];
@@ -147,6 +147,8 @@ pub fn build(sys: &System, opts: &Options, user: &str, yes: bool) -> Plan {
         )),
         None => {
             packages.push("sddm");
+            after.push(step("Set the keyboard layout of the login screen", false,
+                &["sudo", "localectl", "--no-convert", "set-x11-keymap", opts.text("keyboard")]));
             after.push(step("Enable the login screen", true, &["sudo", "systemctl", "enable", "sddm.service"]));
         }
     }
@@ -209,6 +211,7 @@ mod tests {
             gpus: vec![Gpu::Intel, Gpu::NvidiaTuring],
             kernels: vec!["linux".into(), "linux-zen".into()],
             mkinitcpio: true,
+            keyboard: "us".into(),
             ..Default::default()
         };
         let mut opts = Options::defaults(&sys);
@@ -218,7 +221,7 @@ mod tests {
         assert!(all.contains("linux-headers linux-zen-headers"));
         assert!(all.contains("mkinitcpio -P"));
         assert!(all.contains("multilib"));
-        assert!(all.contains("enable sddm.service"));
+        assert!(all.find("set-x11-keymap us").unwrap() < all.find("enable sddm.service").unwrap());
         assert!(plan.packages.contains(&"lib32-nvidia-utils"));
     }
 

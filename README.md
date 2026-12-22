@@ -86,6 +86,7 @@ This restores the configuration files from before the last run. Run it again to 
 
 - Installing runs a full system update (`pacman -Syu`), because Arch does not support partial upgrades.
 - NVIDIA cards older than the GTX 16 series need a legacy driver from the AUR. hyprready tells you and does not install it.
+- The login screen may show `us` until you press the first key. What you type already uses the layout you chose.
 - If iwd, systemd-networkd, dhcpcd or ConnMan manages your network, NetworkManager is not installed.
 
 ## License

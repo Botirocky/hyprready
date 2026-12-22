@@ -1,6 +1,6 @@
 [package]
 name = "hyprready"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "One guided installer for a complete Hyprland desktop on Arch-based systems"
 license = "MIT"

@@ -12,7 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: rustup toolchain install stable --profile minimal --component clippy --target x86_64-unknown-linux-musl
-      - run: bash -n install.sh assets/keys.sh assets/power.sh
+      - run: for f in install.sh assets/keys.sh assets/power.sh setup/install.sh; do bash -n "$f"; done
+      - run: setup/install.sh --list
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo test --locked
       - run: cargo build --locked --release --target x86_64-unknown-linux-musl

@@ -1,0 +1,6 @@
+cava
+cmatrix
+cowsay
+macchina
+uwufetch
+aalib

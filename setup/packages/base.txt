@@ -1,0 +1,14 @@
+base-devel
+git
+nano
+vim
+neovim
+fish
+kitty
+htop
+btop
+fastfetch
+lsd
+reflector
+networkmanager
+firefox

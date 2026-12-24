@@ -1,0 +1,4 @@
+pamac-aur
+mullvad-vpn-bin
+pokego-bin
+visual-studio-code-bin

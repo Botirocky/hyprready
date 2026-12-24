@@ -1,0 +1,10 @@
+discord
+rpi-imager
+qflipper
+virtualbox
+wine
+kvantum
+satty
+dua-cli
+felix-rs
+ghostty

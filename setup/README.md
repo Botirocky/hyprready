@@ -2,6 +2,8 @@
 
 My notes and an install script for a fresh Arch-based system: the packages I use, the AUR helper, networking, pacman tweaks and a few fun extras.
 
+For a complete Hyprland desktop, use [hyprready](../README.md). This script is separate and does not need it.
+
 Works on:
 
 - [Arch Linux](https://archlinux.org/download/) – the base, everything from scratch
@@ -13,8 +15,8 @@ The official documentation is the [Arch Wiki](https://wiki.archlinux.org/). When
 ## Quick start
 
 ```bash
-git clone https://github.com/Botirocky/Arch-Linux-setup.git
-cd Arch-Linux-setup
+git clone https://github.com/Botirocky/hyprready.git
+cd hyprready/setup
 ./install.sh --dry-run all --tweaks
 ./install.sh all --tweaks
 ```

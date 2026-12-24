@@ -7,7 +7,7 @@
 hyprready looks at your computer, lets you choose what you want, shows exactly what it will do, and then does it. You get a themed desktop with a bar, app launcher, notifications, lock screen, clipboard history, screenshots, sound, Wi-Fi and a login screen.
 
 - **Fits your hardware.** Finds AMD, Intel and NVIDIA graphics, laptop batteries and Bluetooth, and picks the packages for them.
-- **Official packages only.** Nothing comes from the AUR.
+- **Official packages only.** hyprready installs nothing from the AUR.
 - **Leaves working things alone.** Your current login screen, network service, power manager and NVIDIA driver stay.
 - **Can be undone.** Every configuration file it replaces is backed up. `hyprready --restore` brings them back.
 - **Uses the Lua config** that current Hyprland versions expect.
@@ -81,6 +81,19 @@ hyprready --restore
 ```
 
 This restores the configuration files from before the last run. Run it again to go back one more. Backups are in `~/.local/state/hyprready/backups`. Installed packages and enabled services stay.
+
+## More apps and Arch notes
+
+The [`setup`](setup/README.md) folder has a separate script for everything besides the desktop: package groups (apps, fun, pentest, AUR), pacman tweaks and the Minegrub boot menu. Its guide also covers Wi-Fi from the install ISO, `yay`, Snap and common errors.
+
+```sh
+git clone https://github.com/Botirocky/hyprready
+cd hyprready/setup
+./install.sh --dry-run all --tweaks
+./install.sh all --tweaks
+```
+
+The first script line only prints the commands. Unlike hyprready, the `aur` group, which is part of `all`, installs packages from the AUR.
 
 ## Good to know
 
